@@ -23,7 +23,7 @@ jobs:
         run: |
           pake https://www.kookapp.cn/app/login \
             --name KOOK \
-            --inject ./scripts/kook-web-cleaner.inject.js \
+            --inject ./scripts/kook-cleaner.js \
             --new-window
 
       - name: Upload artifact
