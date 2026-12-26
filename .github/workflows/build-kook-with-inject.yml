@@ -1,0 +1,37 @@
+name: Build KOOK with Inject Script
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Pake CLI
+        run: npm install -g pake-cli
+
+      - name: Build KOOK with inject script
+        run: |
+          pake https://www.kookapp.cn/app/login \
+            --name KOOK \
+            --inject ./scripts/kook-cleaner.js \
+            --allow-new-windows
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KOOK-Desktop
+          path: |
+            ./**/*.dmg
+            ./**/*.app
+            ./**/*.msi
+            ./**/*.exe
+          if-no-files-found: error
