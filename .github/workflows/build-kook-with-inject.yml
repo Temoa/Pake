@@ -19,6 +19,7 @@ jobs:
         run: npm install -g pake-cli
 
       - name: Build KOOK with inject script
+        shell: bash
         run: |
           pake https://www.kookapp.cn/app/login \
             --name KOOK \
