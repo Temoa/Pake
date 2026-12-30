@@ -13,10 +13,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Install Pake CLI
-        run: npm install -g pake-cli
+        run: npm install -g pake-cli@3.23.0
 
       - name: Build KOOK with inject script
         shell: bash
@@ -24,7 +24,9 @@ jobs:
           pake https://www.kookapp.cn/app/login \
             --name KOOK \
             --inject ./scripts/kook-cleaner.js \
-            --new-window
+            --new-window \
+            --hide-on-close \
+            --show-system-tray
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
