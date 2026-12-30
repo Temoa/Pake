@@ -6,7 +6,7 @@
         hideAds: true, hideShop: true, hideDownload: true, hideDiscoverEntry: true,
         redirectDiscover: true, hideDiscoverClutter: true, hideTeamEntry: true,
         hideMiniGame: true, hideBuffVip: true, hideGift: true, hideGiftMessages: true, hideTaskGuide: true,
-        hideExtraClutter: true, autoEnterWeb: true, pureBlackDarkMode: true,
+        autoEnterWeb: true, pureBlackDarkMode: true,
         showTitlebarButton: true, debugMode: false, inspectHighlight: false, customSelectors: '',
     };
     const labels = {
@@ -14,7 +14,7 @@
         hideDiscoverEntry: '发现入口', redirectDiscover: '进入发现页时自动跳回首页',
         hideDiscoverClutter: '发现页推广', hideTeamEntry: '组队工具', hideMiniGame: '小游戏入口',
         hideBuffVip: 'Buff / VIP 购买入口', hideGift: '礼物面板', hideGiftMessages: '聊天礼物消息',
-        hideTaskGuide: '任务与新手引导', hideExtraClutter: '实测漏网补丁',
+        hideTaskGuide: '任务与新手引导',
         autoEnterWeb: '官网首页自动进入 Web 版',
         pureBlackDarkMode: '纯黑深色模式（OLED）', showTitlebarButton: '标题栏设置按钮',
         debugMode: '调试日志', inspectHighlight: '透视高亮',
@@ -24,13 +24,9 @@
     const shopPromo = '.shop-icon-tooltip-big,.shop-icon-tooltip-small,.mall-mask,.mall-mask-content';
     const guidePromo = '.guide-bubble,.new-feature-tooltip';
     const miniGamePromo = '.mini-game-entry-tooltip,.kui-mini-game';
-    const extraClutter = [
-        'body > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)',
-        'body > div:nth-of-type(2) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > button:nth-of-type(1) > svg:nth-of-type(1) > rect:nth-of-type(1)',
-    ];
     const groups = {
         hideAds: ['#kook-ads-container', '.sdk-ad-container', '.ad-placement', '.mixed-ad-carousel', '.channel-list-ad-loading', '.radio-room-ad-banner',
-            '.audio-center-promotion', '.mixed-ad-carousel-wrapper', '.kook-ad-image'],
+            '.audio-center-promotion', '.mixed-ad-carousel-wrapper', '.kook-ad-image', '.discover-goods-ad'],
         hideShop: ['.win-title-bar .title-icon-wrapper:has(img[src*="shop_animation"])',
             '.win-title-bar [data-kc-role="shop-entry"]', `${portal} .shop-icon-tooltip-big`,
             '.shop-icon-tooltip-small', '.mall-mask', '.mall-mask-content', `${portal}[data-kc-portal-ad="shop"]`],
@@ -45,7 +41,6 @@
         hideGiftMessages: ['.gift-message'],
         hideTaskGuide: ['.task-block-container', '.new-task-block-container', '.guide-bubble', '.new-feature-tooltip', `${portal}[data-kc-portal-ad="guide"]`],
     };
-    groups.hideExtraClutter = extraClutter;
     const protectedNodes = '#kook-startup-resource-status,.collect-icon,#title-bar-icon-search,.app-self-info,#app-left-nav,.app-left,.server-list,.buff-icon,.kook-avatar-vip_avatar,#kook-clean-ui-root,#kc-titlebar-btn';
     const probe = document.createDocumentFragment();
     const valid = selector => {
@@ -79,7 +74,7 @@
         const migratedSelectors = new Set([
             '.audio-center-promotion > div', 'div.audio-center-promotion.theme-dark',
             '.mixed-ad-carousel-wrapper', '.team-summary > button', '.team-summary',
-            '.mini-game-entry > svg', 'button.mini-game-entry.is-new', ...extraClutter,
+            '.mini-game-entry > svg', 'button.mini-game-entry.is-new',
         ]);
         if (Object.keys(saved).length) {
             const customLines = config.customSelectors.split(/\r?\n/);
@@ -423,7 +418,7 @@ html[data-kc-pure-black-dark-mode] body.theme-dark :is(.kui-card,.desc-side-moda
         ['极致纯净', Object.fromEntries(Object.keys(off).map(name => [name, defaults[name]]))],
         ['均衡净化', { ...off, hideAds: true, hideShop: true, hideDownload: true,
             hideDiscoverClutter: true, hideMiniGame: true, hideBuffVip: true, hideGift: true,
-            hideTaskGuide: true, hideExtraClutter: true }],
+            hideTaskGuide: true }],
         ['保守去广', { ...off, hideAds: true, hideShop: true, hideDownload: true, hideTaskGuide: true }],
         ['全部关闭', off],
     ].map(([label, preset]) => ({ preset, button: addButton(byId('kc-presets'), label, () => setConfig(preset)) }));
@@ -535,7 +530,7 @@ html[data-kc-pure-black-dark-mode] body.theme-dark :is(.kui-card,.desc-side-moda
         timer = setTimeout(() => {
             timer = undefined;
             scan();
-        }, 100);
+        }, 500);
     }
 
     const isDiscover = () => /^(?:www\.)?kookapp\.cn$/i.test(location.hostname) &&
